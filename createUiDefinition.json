@@ -20,17 +20,17 @@
                 "name": "ImageType",
                 "type": "Microsoft.Common.DropDown",
                 "label": "Image Type",
-                "defaultValue": "Rocky Linux 8",
+                "defaultValue": "AlmaLinux 8",
                 "toolTip": "The type of image to use for the VM.",
                 "constraints": {
                     "allowedValues": [
                         {
-                            "label": "Rocky Linux 8",
-                            "value": "RockyLinux8"
+                            "label": "AlmaLinux 8",
+                            "value": "AlmaLinux8"
                         },
                         {
-                            "label": "Rocky Linux 9",
-                            "value": "RockyLinux9"
+                            "label": "AlmaLinux 9",
+                            "value": "AlmaLinux9"
                         }
                     ]
                 },

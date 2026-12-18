@@ -1,6 +1,6 @@
 {
     "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
-    "contentVersion": "12.1.0",
+    "contentVersion": "12.1.1",
     "parameters": {
         "DeploymentName": {
             "type": "string",
@@ -13,10 +13,10 @@
         "ImageType": {
             "type": "string",
             "allowedValues": [
-                "RockyLinux8",
-                "RockyLinux9"
+                "AlmaLinux8",
+                "AlmaLinux9"
             ],
-            "defaultValue": "RockyLinux8",
+            "defaultValue": "AlmaLinux8",
             "metadata": {
                 "description": "The type of image to use for the VM."
             }
@@ -150,7 +150,7 @@
                 "description": "The base URL for dependent assets"
             },
             "minLength": 1,
-            "defaultValue": "https://raw.githubusercontent.com/marklogic/cloud-enablement-azure/12.1.0"
+            "defaultValue": "https://raw.githubusercontent.com/marklogic/cloud-enablement-azure/12.1.1"
         },
         "_artifactsLocationSasToken": {
             "type": "securestring",
@@ -168,7 +168,7 @@
         }
     },
     "variables": {
-        "templateVersion": "12.1.0",
+        "templateVersion": "12.1.1",
         "baseUrl": "[replace(parameters('_artifactsLocation'),'/mainTemplate.json','')]",
         "templateBaseUrl": "[concat(variables('baseUrl'),'/nestedtemplates/')]",
         "scriptBaseUrl": "[concat(variables('baseUrl'),'/scripts/')]",
@@ -176,8 +176,8 @@
         "clusterLocation": "[parameters('Location')]",
         "enableAvailabilitySet": true,
         "enableHA": "[if(lessOrEquals(parameters('NumberOfNodes'),1),bool('false'),equals(parameters('HighAvailability'),'enable'))]",
-        "imageOffer": "marklogic-12",
-        "imageSku": "[if(equals(parameters('ImageType'), 'RockyLinux8'), 'ml1210-rockylinux8', 'ml1210-rockylinux9')]",
+        "imageOffer": "marklogic-server-12",
+        "imageSku": "[if(equals(parameters('ImageType'), 'AlmaLinux8'), 'ml1211-almalinux8', 'ml1211-almalinux9')]",
         "templateUrls": {
             "availabilitySetTemplateUrl": "[concat(variables('templateBaseUrl'),'availabilitySet.json',parameters('_artifactsLocationSasToken'))]",
             "vnetTemplateUrl": "[concat(variables('templateBaseUrl'),'virtualNetwork.json',parameters('_artifactsLocationSasToken'))]",
@@ -272,7 +272,7 @@
             "dataDiskAcctType": "[if(equals(parameters('DataStorage'),'standard'),'Standard_LRS','Premium_LRS')]",
             "dataDiskSizeGB": 1023,
             "vmName": "[concat(variables('clusterPrefix'),'-vm')]",
-            "imagePublisher": "marklogic",
+            "imagePublisher": "progresssoftwarecorporation",
             "imageOffer": "[variables('imageOffer')]",
             "imageSku": "[variables('imageSku')]",
             "imageVersion": "latest",
@@ -315,7 +315,7 @@
     "resources": [
         {
             "apiVersion": "2019-10-01",
-            "name": "pid-0a89dd1f-07e9-4f88-95e2-13707e35591f-partnercenter",
+            "name": "pid-5a1fc4c8-be4b-48ce-9f04-5224515d2d86-partnercenter",
             "type": "Microsoft.Resources/deployments",
             "properties": {
                 "mode": "Incremental",
