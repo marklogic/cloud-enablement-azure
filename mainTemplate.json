@@ -315,7 +315,7 @@
     "resources": [
         {
             "apiVersion": "2019-10-01",
-            "name": "pid-0a89dd1f-07e9-4f88-95e2-13707e35591f-partnercenter",
+            "name": "pid-5a1fc4c8-be4b-48ce-9f04-5224515d2d86-partnercenter",
             "type": "Microsoft.Resources/deployments",
             "properties": {
                 "mode": "Incremental",
